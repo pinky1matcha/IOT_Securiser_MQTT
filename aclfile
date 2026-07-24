@@ -1,0 +1,6 @@
+user user1
+topic readwrite test/#
+topic read maison/temperature
+
+user user2
+topic read maison/temperature

@@ -1,0 +1,23 @@
+
+
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:latest
+
+    container_name: mqtt-broker
+
+    ports:
+      - "8883:8883"
+
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf
+      - ./passwd:/mosquitto/config/passwd
+      - ./aclfile:/mosquitto/config/aclfile
+      - ./server.crt:/mosquitto/config/server.crt
+      - ./server.key:/mosquitto/config/server.key
+      - mosquitto_data:/mosquitto/data
+      - mosquitto_log:/mosquitto/log
+
+volumes:
+  mosquitto_data:
+  mosquitto_log:
